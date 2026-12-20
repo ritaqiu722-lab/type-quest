@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Type Quest｜英文打字冒險</title>
+<style>
+:root{--navy:#17243a;--navy2:#223653;--gold:#e8b85c;--cream:#f6f2e9;--paper:#fffdf8;--ink:#25334a;--muted:#718096;--line:#e7e1d5;--green:#4b9878;--red:#cf6666;--shadow:0 12px 32px #17243a12}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}button,input{font:inherit}button{cursor:pointer;border:0}.app{max-width:1180px;margin:auto;padding:22px}
+header{background:linear-gradient(120deg,var(--navy),#304766);color:white;border-radius:22px;padding:24px 28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+header:after{content:"✦";position:absolute;right:7%;top:-28px;font-size:130px;color:#ffffff0d}
+.brand{display:flex;align-items:center;gap:13px}.brand-icon{font-size:34px}.brand h1{font-size:26px;margin:0;letter-spacing:1px}.brand p{margin:4px 0 0;color:#d8e0eb;font-size:13px}
+.top-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.pill{background:#ffffff16;border:1px solid #ffffff20;padding:8px 13px;border-radius:30px;font-size:13px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0 20px}.nav-btn{padding:10px 15px;border-radius:12px;background:transparent;color:var(--ink);font-weight:650}.nav-btn.active,.nav-btn:hover{background:var(--navy);color:white}
+main{min-height:500px}.page{display:none}.page.active{display:block}.panel{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:var(--shadow);margin-bottom:16px}
+.panel h2,.panel h3{margin:0 0 14px}.muted{color:var(--muted)}.small{font-size:13px}.grid{display:grid;grid-template-columns:1.5fr .9fr;gap:16px}.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.stat{background:#f4f1e9;border-radius:14px;padding:13px;text-align:center}.stat b{display:block;font-size:22px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+.word-card{background:linear-gradient(145deg,#1b2a43,#304968);color:white;text-align:center;border-radius:18px;padding:25px 18px;margin:15px 0}.word-card .word{font-size:clamp(30px,5vw,43px);font-weight:800;letter-spacing:2px;margin:8px}.word-card .meaning{color:#e6edf5}.word-card .phonetic{color:var(--gold);font-size:15px}
+.type-row{display:flex;gap:9px;margin-top:14px}.type-row input{flex:1;min-width:0;padding:13px 14px;border:2px solid var(--line);border-radius:12px;outline:none;background:white}.type-row input:focus{border-color:var(--gold)}.btn{padding:11px 16px;border-radius:12px;background:var(--navy);color:white;font-weight:700}.btn.gold{background:var(--gold);color:#25334a}.btn.light{background:#eee9df;color:var(--ink)}.btn.red{background:var(--red)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.progress{height:9px;background:#e9e5dc;border-radius:20px;overflow:hidden}.progress>div{height:100%;background:var(--gold);width:0;transition:width .25s}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.hearts{font-size:22px;letter-spacing:4px}.feedback{min-height:24px;font-weight:700;margin-top:10px}.good{color:var(--green)}.bad{color:var(--red)}
+.quest-list,.word-list,.item-list{display:grid;gap:10px}.quest,.word-item,.collect-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:13px;background:white}.quest.done{background:#eff7f1;border-color:#c9e4d2}.level-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.level{padding:18px;border-radius:16px;border:1px solid var(--line);background:white}.level.locked{opacity:.55}.level h3{margin:0 0 7px}.level .emoji{font-size:30px}.badge-grid,.collect-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.badge-card,.collect-item{background:white;border:1px solid var(--line);border-radius:14px;padding:15px;text-align:center}.badge-card .emoji{font-size:28px}.collect-item{display:block}.collect-item .emoji{font-size:34px}.collect-item.equipped{border:2px solid var(--gold);background:#fffaf0}.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#f1eee7;font-size:11px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:760px){.app{padding:12px}.grid{grid-template-columns:1fr}.level-list{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(3,1fr)}header{padding:20px}.type-row{flex-direction:column}.type-row button{width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="brand-icon">🧭</div><div><h1>TYPE QUEST</h1><p>英文打字冒險｜用打字，開啟你的英文冒險旅程！</p></div></div>
+  <div class="top-stats">
+    <span class="pill">⭐ 星星 <b id="stars">0</b></span>
+    <span class="pill">🏅 等級 <b id="rank">Lv.1</b></span>
+    <span class="pill">🔥 最佳連擊 <b id="bestCombo">0</b></span>
+    <span class="pill">🧙 <b id="heroName">小雲</b></span>
+  </div>
+</header>
+<nav>
+  <button class="nav-btn active" data-page="practice">🏠 首頁</button>
+  <button class="nav-btn" data-page="map">🗺️ 關卡地圖</button>
+  <button class="nav-btn" data-page="mistakes">📚 錯題本</button>
+  <button class="nav-btn" data-page="daily">🎁 每日任務</button>
+  <button class="nav-btn" data-page="collection">🎒 角色裝備</button>
+  <button class="nav-btn" data-page="records">📊 個人紀錄</button>
+</nav>
+<main>
+<section class="page active" id="page-practice">
+<div class="grid">
+ <div class="panel">
+  <div class="row"><h2 id="modeTitle">📖 打字練習</h2><span class="tag" id="stageTag">第一章・新手村</span></div>
+  <div class="stats-grid">
+   <div class="stat"><b id="timer">00:00</b><span>⏱️ 時間</span></div>
+   <div class="stat"><b id="wpm">0</b><span>🚀 WPM 速度</span></div>
+   <div class="stat"><b id="accuracy">100%</b><span>🎯 正確率</span></div>
+  </div>
+  <div class="row"><span class="small muted">生命值</span><span class="hearts" id="hearts">❤️❤️❤️</span><span class="small muted">連擊 <b id="combo">0</b></span></div>
+  <div class="progress" style="margin:10px 0 4px"><div id="progressBar"></div></div>
+  <div class="row small muted"><span id="progressText">進度 0 / 10</span><span id="starEarned">本局 ⭐ 0</span></div>
+  <div class="word-card">
+   <div class="small">請輸入這個英文單字</div>
+   <div class="word" id="targetWord">apple</div>
+   <div class="phonetic" id="targetPhonetic">[ˋæp!]</div>
+   <div class="meaning" id="targetMeaning">蘋果</div>
+   <div class="small" style="margin-top:5px;color:#d7dfeb" id="targetPOS">名詞 (n.)</div>
+  </div>
+  <div class="type-row"><input id="answer" type="text" placeholder="在這裡輸入英文單字…" autocomplete="off" autocapitalize="off"><button class="btn gold" id="submitBtn">送出答案 ↵</button></div>
+  <div class="feedback" id="feedback" aria-live="polite">💡 保持正確指法，讓打字更快更準確！</div>
+  <div class="row" style="margin-top:14px"><button class="btn light" id="hintBtn">💡 顯示提示</button><button class="btn light" id="restartBtn">🔄 重新練習</button><button class="btn" id="nextBtn">下一個單字 →</button></div>
+ </div>
+ <div>
+  <div class="panel">
+   <h3>🧙 小雲的冒險狀態</h3>
+   <div style="text-align:center;font-size:64px" id="heroAvatar">🧙</div>
+   <p style="text-align:center;margin:0"><b id="heroDisplay">小雲</b></p>
+   <p class="muted small" style="text-align:center">收集星星，解鎖新的冒險夥伴！</p>
+   <div class="stats-grid"><div class="stat"><b id="sessionStars">0</b><span>本局星星</span></div><div class="stat"><b id="totalWords">0</b><span>累積答對</span></div><div class="stat"><b id="bestWpm">0</b><span>最佳 WPM</span></div></div>
+  </div>
+  <div class="panel">
+   <h3>👑 魔王挑戰</h3>
+   <p class="small muted">挑戰魔王的 5 個進階單字，45 秒內完成並維持生命值！</p>
+   <button class="btn" style="width:100%" id="bossBtn">進入魔王挑戰</button>
+   <p class="small muted" id="bossStatus">完成第二章即可解鎖魔王。</p>
+  </div>
+  <div class="panel">
+   <h3>🎯 今日目標</h3><div id="miniDaily" class="small muted">完成 10 個單字，領取每日獎勵！</div>
+  </div>
+ </div>
+</div>
+</section>
+<section class="page" id="page-map">
+ <div class="panel"><h2>🗺️ 冒險關卡地圖</h2><p class="muted small">完成目前章節的單字挑戰，即可解鎖下一個世界。</p><div class="level-list" id="levelList"></div></div>
+</section>
+<section class="page" id="page-mistakes">
+ <div class="panel"><div class="row"><h2>📚 我的錯題本</h2><button class="btn light" id="practiceMistakes">重新練習錯題</button></div><p class="muted small">答錯的單字會自動收錄在這裡。重新答對後會標記為已熟悉。</p><div id="mistakeList" class="word-list"></div></div>
+</section>
+<section class="page" id="page-daily">
+ <div class="panel"><h2>🎁 每日任務與獎勵</h2><p class="muted small">每天完成任務，領取星星獎勵。任務會在每天午夜更新。</p><div id="dailyList" class="quest-list"></div></div>
+</section>
+<section class="page" id="page-collection">
+ <div class="panel"><h2>🎒 角色與裝備收藏</h2><p class="muted small">使用星星解鎖角色與裝備，選擇喜歡的外觀陪你冒險。</p><h3>角色</h3><div id="characterList" class="collect-grid"></div><h3 style="margin-top:22px">裝備</h3><div id="equipmentList" class="collect-grid"></div></div>
+</section>
+<section class="page" id="page-records">
+ <div class="panel"><h2>📊 個人學習紀錄</h2><div class="stats-grid"><div class="stat"><b id="recordCorrect">0</b><span>累積答對單字</span></div><div class="stat"><b id="recordMistakes">0</b><span>錯題數量</span></div><div class="stat"><b id="recordStars">0</b><span>累積星星</span></div></div><div class="stats-grid"><div class="stat"><b id="recordWpm">0</b><span>最佳 WPM</span></div><div class="stat"><b id="recordCombo">0</b><span>最佳連擊</span></div><div class="stat"><b id="recordLevel">1 / 3</b><span>解鎖章節</span></div></div><button class="btn light" id="resetData">重設所有遊戲紀錄</button></div>
+</section>
+</main>
+<footer>Type Quest © 英文打字冒險｜學習、挑戰、累積每一次進步。</footer>
+</div>
+<script>
+const WORDS=[
+ {w:"apple",p:"[ˋæp!]",m:"蘋果",pos:"名詞 (n.)",level:0},
+ {w:"happy",p:"[ˋhæpɪ]",m:"快樂的",pos:"形容詞 (adj.)",level:0},
+ {w:"school",p:"[skul]",m:"學校",pos:"名詞 (n.)",level:0},
+ {w:"friend",p:"[frɛnd]",m:"朋友",pos:"名詞 (n.)",level:0},
+ {w:"orange",p:"[ˋɔrɪndʒ]",m:"橘子；橘色的",pos:"名詞／形容詞",level:0},
+ {w:"family",p:"[ˋfæməlɪ]",m:"家庭",pos:"名詞 (n.)",level:0},
+ {w:"flower",p:"[ˋflaʊɚ]",m:"花",pos:"名詞 (n.)",level:0},
+ {w:"water",p:"[ˋwɔtɚ]",m:"水",pos:"名詞 (n.)",level:0},
+ {w:"window",p:"[ˋwɪndo]",m:"窗戶",pos:"名詞 (n.)",level:0},
+ {w:"morning",p:"[ˋmɔrnɪŋ]",m:"早晨",pos:"名詞 (n.)",level:0},
+ {w:"beautiful",p:"[ˋbjutəfəl]",m:"美麗的",pos:"形容詞 (adj.)",level:1},
+ {w:"important",p:"[ɪmˋpɔrtənt]",m:"重要的",pos:"形容詞 (adj.)",level:1},
+ {w:"computer",p:"[kəmˋpjutɚ]",m:"電腦",pos:"名詞 (n.)",level:1},
+ {w:"remember",p:"[rɪˋmɛmbɚ]",m:"記得",pos:"動詞 (v.)",level:1},
+ {w:"library",p:"[ˋlaɪ͵brɛrɪ]",m:"圖書館",pos:"名詞 (n.)",level:1},
+ {w:"adventure",p:"[ədˋvɛntʃɚ]",m:"冒險",pos:"名詞 (n.)",level:1},
+ {w:"together",p:"[təˋɡɛðɚ]",m:"一起",pos:"副詞 (adv.)",level:1},
+ {w:"discover",p:"[dɪˋskʌvɚ]",m:"發現",pos:"動詞 (v.)",level:1},
+ {w:"practice",p:"[ˋpræktɪs]",m:"練習",pos:"名詞／動詞",level:1},
+ {w:"knowledge",p:"[ˋnɑlɪdʒ]",m:"知識",pos:"名詞 (n.)",level:1},
+ {w:"environment",p:"[ɪnˋvaɪrənmənt]",m:"環境",pos:"名詞 (n.)",level:2},
+ {w:"technology",p:"[tɛkˋnɑlədʒɪ]",m:"科技",pos:"名詞 (n.)",level:2},
+ {w:"responsibility",p:"[rɪ͵spɑnsəˋbɪlətɪ]",m:"責任",pos:"名詞 (n.)",level:2},
+ {w:"communication",p:"[kə͵mjunəˋkeʃən]",m:"溝通",pos:"名詞 (n.)",level:2},
+ {w:"opportunity",p:"[͵ɑpɚˋtunətɪ]",m:"機會",pos:"名詞 (n.)",level:2},
+ {w:"independent",p:"[͵ɪndɪˋpɛndənt]",m:"獨立的",pos:"形容詞 (adj.)",level:2},
+ {w:"achievement",p:"[əˋtʃivmənt]",m:"成就",pos:"名詞 (n.)",level:2},
+ {w:"imagination",p:"[ɪ͵mædʒəˋneʃən]",m:"想像力",pos:"名詞 (n.)",level:2},
+ {w:"concentration",p:"[͵kɑnsənˋtreʃən]",m:"專注",pos:"名詞 (n.)",level:2},
+ {w:"determination",p:"[dɪ͵tɝməˋneʃən]",m:"決心",pos:"名詞 (n.)",level:2}
+];
+const LEVELS=[{name:"新手村",desc:"基礎單字・3～6 個字母",emoji:"🌱",count:10},{name:"森林探險",desc:"中階單字・增加字母長度",emoji:"🌲",count:10},{name:"智慧城堡",desc:"進階單字・長單字挑戰",emoji:"🏰",count:10}];
+const CHARACTERS=[{id:"cloud",name:"小雲",emoji:"🧙",cost:0},{id:"fox",name:"森林狐",emoji:"🦊",cost:80},{id:"owl",name:"智慧貓頭鷹",emoji:"🦉",cost:150},{id:"dragon",name:"星光龍",emoji:"🐉",cost:250}];
+const GEAR=[{id:"none",name:"冒險背包",emoji:"🎒",cost:0},{id:"crown",name:"勇者皇冠",emoji:"👑",cost:60},{id:"wand",name:"星星魔杖",emoji:"🪄",cost:100},{id:"cape",name:"金色披風",emoji:"🦸",cost:180}];
+const today=()=>new Date().toLocaleDateString("en-CA");
+const fresh=()=>({stars:0,totalCorrect:0,totalWrong:0,bestWpm:0,bestCombo:0,unlocked:1,completed:[false,false,false],mistakes:{},ownedChars:["cloud"],ownedGear:["none"],character:"cloud",gear:"none",dailyDate:today(),daily:{words:0,combo:false,accuracy:false,claimed:[]},bossWins:0});
+let data;try{data={...fresh(),...JSON.parse(localStorage.getItem("typeQuestSave")||"{}")}}catch(e){data=fresh()}
+if(data.dailyDate!==today()){data.dailyDate=today();data.daily={words:0,combo:false,accuracy:false,claimed:[]}}
+let level=0,index=0,sessionWords=[],correct=0,wrong=0,combo=0,hearts=3,sessionStars=0,startedAt=null,elapsed=0,timerHandle=null,mode="normal",mistakeMode=false,finished=false,bossIndex=0,bossWords=[],bossTime=45;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("typeQuestSave",JSON.stringify(data));renderHeader()}
+function renderHeader(){$("stars").textContent=data.stars;$("rank").textContent="Lv."+Math.max(1,Math.floor(data.totalCorrect/20)+1);$("bestCombo").textContent=data.bestCombo;$("heroName").textContent=CHARACTERS.find(x=>x.id===data.character)?.name||"小雲";$("heroAvatar").textContent=CHARACTERS.find(x=>x.id===data.character)?.emoji||"🧙";$("heroDisplay").textContent=$("heroName").textContent}
+function showPage(p){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id==="page-"+p));document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.page===p));if(p==="map")renderMap();if(p==="mistakes")renderMistakes();if(p==="daily")renderDaily();if(p==="collection")renderCollection();if(p==="records")renderRecords()}
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function poolForLevel(l){return WORDS.filter(x=>x.level===l)}
+function beginSession(l=level,words=null){clearInterval(timerHandle);level=l;mode="normal";mistakeMode=!!words;sessionWords=words?words.slice():poolForLevel(l).slice();shuffle(sessionWords);sessionWords=sessionWords.slice(0,10);index=0;correct=0;wrong=0;combo=0;hearts=3;sessionStars=0;startedAt=null;elapsed=0;finished=false;updateTimer();$("modeTitle").textContent=mistakeMode?"📚 錯題重新練習":"📖 打字練習";$("stageTag").textContent=mistakeMode?"錯題挑戰":`第${["一","二","三"][l]}章・${LEVELS[l].name}`;showPage("practice");loadWord()}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function current(){return sessionWords[index]}
+function loadWord(){if(index>=sessionWords.length||hearts<=0){endSession();return}let w=current();$("targetWord").textContent=w.w;$("targetPhonetic").textContent=w.p;$("targetMeaning").textContent=w.m;$("targetPOS").textContent=w.pos;$("answer").value="";$("answer").disabled=false;$("submitBtn").disabled=false;$("answer").focus();$("feedback").textContent="💡 輸入正確的英文單字，累積連擊與星星！";$("feedback").className="feedback";updateStats()}
+function updateStats(){let acc=(correct+wrong)?Math.round(correct/(correct+wrong)*100):100;$("wpm").textContent=elapsed?Math.round(correct/(elapsed/60000)):0;$("accuracy").textContent=acc+"%";$("combo").textContent=combo;$("hearts").textContent="❤️".repeat(hearts)+"🖤".repeat(3-hearts);$("progressText").textContent=`進度 ${index} / ${sessionWords.length}`;$("progressBar").style.width=(index/sessionWords.length*100)+"%";$("starEarned").textContent="本局 ⭐ "+sessionStars;$("sessionStars").textContent=sessionStars;$("totalWords").textContent=data.totalCorrect;$("bestWpm").textContent=data.bestWpm;$("miniDaily").textContent=`今日完成 ${data.daily.words}/10 個單字；連擊任務${data.daily.combo?"已完成":"尚未完成"}`}
+function updateTimer(){let s=Math.floor(elapsed/1000);if(mode==="boss")s=Math.max(0,45-s);$("timer").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function startClock(){if(startedAt)return;startedAt=Date.now();timerHandle=setInterval(()=>{elapsed=Date.now()-startedAt;updateTimer();$("wpm").textContent=Math.round(correct/(Math.max(elapsed,1000)/60000));if(mode==="boss"&&elapsed>=45000)endSession()},1000)}
+function submit(){if(finished||index>=sessionWords.length||hearts<=0)return;let val=$("answer").value.trim().toLowerCase();if(!val)return;startClock();let w=current();if(val===w.w.toLowerCase()){correct++;combo++;data.totalCorrect++;data.daily.words++;let earned=combo%5===0?10:5;sessionStars+=earned;data.stars+=earned;data.bestCombo=Math.max(data.bestCombo,combo);if(combo>=5)data.daily.combo=true;delete data.mistakes[w.w];$("feedback").textContent=combo>=5?`✨ COMBO ×${combo}！額外獲得星星！`:`答對了！+${earned} ⭐`; $("feedback").className="feedback good";if(mode==="boss")bossIndex++;index++;save();updateStats();if(index>=sessionWords.length){setTimeout(endSession,500)}else{setTimeout(loadWord,450)}}else{wrong++;data.totalWrong++;combo=0;hearts--;let entry=data.mistakes[w.w]||{word:w.w,phonetic:w.p,meaning:w.m,pos:w.pos,count:0};entry.count++;data.mistakes[w.w]=entry;$("feedback").textContent=`再試一次！正確答案是 ${w.w}，生命 -1 ❤️`;$("feedback").className="feedback bad";save();updateStats();if(hearts<=0)setTimeout(endSession,700)}}
+$("submitBtn").addEventListener("click",submit);$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")submit()});$("nextBtn").addEventListener("click",()=>{if(!finished){index++;loadWord()}});$("restartBtn").addEventListener("click",()=>beginSession(level));$("hintBtn").addEventListener("click",()=>{let w=current();if(w)$("feedback").textContent=`提示：${w.w[0]}${" _".repeat(w.w.length-1)}｜${w.pos}`});
+function endSession(){if(finished)return;finished=true;clearInterval(timerHandle);if(startedAt)elapsed=Date.now()-startedAt;updateTimer();let wpm=Math.round(correct/(Math.max(elapsed,1000)/60000));data.bestWpm=Math.max(data.bestWpm,wpm);if(mode==="boss"){if(correct>=4&&hearts>0){data.bossWins++;data.stars+=50;$("feedback").textContent="🏆 魔王被擊敗！獲得 50 顆星星！";}else $("feedback").textContent="魔王挑戰失敗，再練習後來挑戰吧！";}else if(!mistakeMode&&correct>=8&&hearts>0){data.completed[level]=true;data.unlocked=Math.max(data.unlocked,Math.min(3,level+2));$("feedback").textContent="🎉 關卡完成！你成功解鎖下一個世界！";}else $("feedback").textContent=hearts<=0?"❤️ 生命值用完了，休息一下再挑戰！":"練習完成！繼續累積實力吧！";if(correct>=10)data.daily.accuracy=true;save();updateStats();$("answer").disabled=true;$("submitBtn").disabled=true;$("progressBar").style.width="100%";renderDaily();$("nextBtn").textContent="再玩一次 ↻";$("nextBtn").onclick=()=>beginSession(level)}
+$("bossBtn").addEventListener("click",startBoss);
+function startBoss(){if(data.unlocked<2){alert("先完成第一章，解鎖第二章後即可挑戰魔王！");return}mode="boss";bossIndex=0;bossWords=shuffle(WORDS.filter(x=>x.level===2).slice()).slice(0,5);sessionWords=bossWords;index=0;level=2;correct=0;wrong=0;combo=0;hearts=3;sessionStars=0;elapsed=0;startedAt=null;finished=false;clearInterval(timerHandle);$("modeTitle").textContent="👑 魔王挑戰";$("stageTag").textContent="45 秒限時挑戰・5 個進階單字";$("feedback").textContent="魔王出現了！在有限生命內完成挑戰！";showPage("practice");loadWord()}
+$("practiceMistakes").addEventListener("click",()=>{let words=Object.keys(data.mistakes).map(k=>WORDS.find(w=>w.w===k)).filter(Boolean);if(!words.length){alert("目前沒有錯題，繼續保持！");return}beginSession(0,words)});
+function renderMap(){$("levelList").innerHTML=LEVELS.map((l,i)=>{let unlocked=i<data.unlocked,done=data.completed[i];return `<div class="level ${unlocked?"":"locked"}"><div class="emoji">${l.emoji}</div><h3>第 ${i+1} 章｜${l.name}</h3><p class="small muted">${l.desc}</p><p class="small">${done?"✅ 已完成":unlocked?"🔓 已解鎖":"🔒 尚未解鎖"}</p><button class="btn ${unlocked?"":"light"}" ${unlocked?"":"disabled"} onclick="beginSession(${i})">${done?"再次挑戰":"開始冒險"}</button></div>`}).join("")}
+function renderMistakes(){let arr=Object.values(data.mistakes);$("mistakeList").innerHTML=arr.length?arr.map(x=>`<div class="word-item"><div><b>${x.word}</b> <span class="tag">${x.pos}</span><div class="small muted">${x.phonetic}｜${x.meaning}</div></div><span class="tag">錯 ${x.count} 次</span></div>`).join(""):'<p class="muted">太棒了！目前沒有待複習的錯題。</p>'}
+const DAILY=[{id:"words",name:"單字練習家",desc:"今天答對 10 個單字",reward:20,check:()=>data.daily.words>=10},{id:"combo",name:"連擊高手",desc:"達成一次 5 連擊",reward:15,check:()=>data.daily.combo},{id:"accuracy",name:"精準打字員",desc:"單局完成 10 個正確單字",reward:25,check:()=>data.daily.accuracy}];
+function claim(id){let q=DAILY.find(x=>x.id===id);if(q&&q.check()&&!data.daily.claimed.includes(id)){data.daily.claimed.push(id);data.stars+=q.reward;save();renderDaily()}}
+function renderDaily(){$("dailyList").innerHTML=DAILY.map(q=>{let done=q.check(),claimed=data.daily.claimed.includes(q.id);return `<div class="quest ${claimed?"done":""}"><div><b>${q.name}</b><div class="small muted">${q.desc}</div><span class="tag">⭐ ${q.reward}</span></div><button class="btn ${claimed?"light":"gold"}" ${!done||claimed?"disabled":""} onclick="claim('${q.id}')">${claimed?"已領取":done?"領取獎勵":"進行中"}</button></div>`}).join("")}
+function renderCollection(){function cards(items,owned,selected,type){return items.map(x=>{let has=owned.includes(x.id),active=selected===x.id;return `<div class="collect-item ${active?"equipped":""}"><div class="emoji">${x.emoji}</div><b>${x.name}</b><p class="small muted">${has?(active?"目前使用中":"已擁有"):"⭐ "+x.cost}</p><button class="btn ${has?"light":"gold"}" onclick="buyEquip('${type}','${x.id}')">${has?(active?"使用中":"裝備"):"解鎖"}</button></div>`}).join("")}$("characterList").innerHTML=cards(CHARACTERS,data.ownedChars,data.character,"char");$("equipmentList").innerHTML=cards(GEAR,data.ownedGear,data.gear,"gear")}
+function buyEquip(type,id){let arr=type==="char"?CHARACTERS:GEAR,owned=type==="char"?data.ownedChars:data.ownedGear,chosen=arr.find(x=>x.id===id);if(!owned.includes(id)){if(data.stars<chosen.cost){alert("星星不足！多完成一些練習就能解鎖。");return}data.stars-=chosen.cost;owned.push(id)}if(type==="char")data.character=id;else data.gear=id;save();renderCollection()}
+function renderRecords(){$("recordCorrect").textContent=data.totalCorrect;$("recordMistakes").textContent=data.totalWrong;$("recordStars").textContent=data.stars;$("recordWpm").textContent=data.bestWpm;$("recordCombo").textContent=data.bestCombo;$("recordLevel").textContent=data.unlocked+" / 3"}
+$("resetData").addEventListener("click",()=>{if(confirm("確定要重設所有遊戲紀錄嗎？此操作無法復原。")){data=fresh();save();beginSession(0);renderRecords()}});
+renderHeader();renderMap();renderDaily();beginSession(0);
+</script>
+</body>
+</html>
